@@ -76,7 +76,7 @@ export default Home;
 export async function getStaticPaths() {
   const ytdHistoryFile = fs.readFileSync('../app/data/ytdHistory.json', 'utf-8');
   const { athletes }: any = JSON.parse(ytdHistoryFile);
-  const years = getYears({ athletes });
+  const years = getYears({ athletes, includeYear: new Date().getFullYear() });
 
   const paths = years.map((year) => ({
     params: {

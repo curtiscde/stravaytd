@@ -45,7 +45,14 @@ describe('getStats', () => {
 
   describe('year 2022', () => {
     beforeAll(() => {
+      // getStats lists the current year, so freeze time to keep the snapshot stable
+      jest.useFakeTimers();
+      jest.setSystemTime(new Date('2022-12-31T00:00:00Z'));
       stats = getStats({ allowedAthletes: '123:foo,456:bar', year: 2022 });
+    });
+
+    afterAll(() => {
+      jest.useRealTimers();
     });
 
     it('returns stats', () => {

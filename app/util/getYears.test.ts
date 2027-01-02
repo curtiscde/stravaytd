@@ -42,4 +42,12 @@ describe('getYears', () => {
   it('returns years', () => {
     expect(years).toEqual([2021, 2022]);
   });
+
+  it('adds includeYear when the history has no entries for it yet', () => {
+    expect(getYears({ athletes, includeYear: 2023 })).toEqual([2021, 2022, 2023]);
+  });
+
+  it('does not duplicate includeYear when the history already has it', () => {
+    expect(getYears({ athletes, includeYear: 2022 })).toEqual([2021, 2022]);
+  });
 });
