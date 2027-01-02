@@ -40,7 +40,7 @@ interface GetStats {
 export function getStats({ allowedAthletes, year }: GetStats) {
   const ytdHistoryFile = fs.readFileSync('../app/data/ytdHistory.json', 'utf-8');
   const ytd = JSON.parse(ytdHistoryFile) as YtdHistory;
-  const years = getYears({ athletes: ytd.athletes });
+  const years = getYears({ athletes: ytd.athletes, includeYear: new Date().getFullYear() });
   const currentYtds = getAthletesCurrentYtd('./data/current-ytd');
   const now = new Date().getTime();
   let realTimeYtd = generateRealTimeYtd({ ytd, currentYtds, now });
