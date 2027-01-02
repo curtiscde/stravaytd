@@ -110,4 +110,19 @@ describe('addLatestTimeToData', () => {
       }],
     });
   });
+
+  it('leaves an empty dataset unchanged (e.g. on 1 January before any activity)', () => {
+    const sectionData: SectionData = {
+      datasets: [{
+        label: 'foo',
+        borderColor: 'borderColor',
+        backgroundColor: 'backgroundColor',
+        data: [],
+      }],
+    };
+
+    expect(
+      addLatestTimeToData({ sectionData, timestamp: convertToTimestamp('2027-01-02') }),
+    ).toEqual(sectionData);
+  });
 });

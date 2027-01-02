@@ -21,6 +21,8 @@ export const addLatestTimeToData = ({
   ...sectionData,
   datasets: sectionData.datasets.map((dataset) => {
     const lastData = dataset.data[dataset.data.length - 1];
+    // A new year starts with no data points until the first activity is recorded.
+    if (!lastData) return dataset;
     let newDataset = [...dataset.data];
     if (new Date(lastData.x).getFullYear() === new Date(timestamp).getFullYear()) {
       newDataset = newDataset.concat([{
